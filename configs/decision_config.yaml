@@ -1,0 +1,57 @@
+risk_scoring:
+  depth_thresholds_m_bgl:
+    critical: 18.0   # Deep water table distress
+    high: 12.0
+    moderate: 7.0
+    safe: 4.0
+
+  depletion_rate_threshold_m_per_year:
+    critical: 0.8
+    moderate: 0.4
+    stable: 0.1
+
+  weights:
+    depth_stress: 0.40
+    trend_depletion: 0.30
+    forecast_exceedance: 0.20
+    urban_density_exposure: 0.10
+
+scenarios:
+  rainfall_deficits_pct: [-10, -20, -30]
+  rainfall_excess_pct: [10, 20]
+  urban_expansion_pct: [5, 10, 20]
+
+water_quality_limits: # BIS (IS 10500: 2012) standards
+  electrical_conductivity_uS_cm:
+    desirable: 750
+    permissible: 2250
+  ph:
+    min: 6.5
+    max: 8.5
+  nitrate_mg_l:
+    permissible: 45.0
+  total_dissolved_solids_mg_l:
+    desirable: 500
+    permissible: 2000
+
+wards_and_zones:
+  - id: "BMC_Z1"
+    name: "North Zone (Patia, Chandrasekharpur, Infocity)"
+    aquifer: "Laterite overlying Khondalite"
+    avg_soil_permeability: "Moderate"
+  - id: "BMC_Z2"
+    name: "Central Zone (Nayapalli, Saheed Nagar, Unit 1-9)"
+    aquifer: "Alluvium / Laterite transition"
+    avg_soil_permeability: "High"
+  - id: "BMC_Z3"
+    name: "South-West Zone (Khandagiri, Jagamara, Pokhariput)"
+    aquifer: "Sandstone / Hard Rock fractured"
+    avg_soil_permeability: "Low-Moderate"
+  - id: "BMC_Z4"
+    name: "South-East Zone (Old Town, Sundarpada, Laxmisagar)"
+    aquifer: "River basin Alluvium / Daya river flood plain"
+    avg_soil_permeability: "High"
+  - id: "BDA_EXT"
+    name: "BDA Extension (Jatni corridor, Pahala, Tamando)"
+    aquifer: "Mixed Deltaic Sediments"
+    avg_soil_permeability: "Moderate"

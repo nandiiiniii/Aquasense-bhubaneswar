@@ -1,0 +1,30 @@
+project_name: "aquasense-bhubaneswar"
+version: "2.0.0"
+environment: "production"
+
+crs:
+  geographic: "EPSG:4326"
+  projected: "EPSG:32645" # UTM Zone 45N for Bhubaneswar / Odisha
+
+paths:
+  raw_data: "data/raw"
+  silver_data: "data/silver"
+  gold_data: "data/gold"
+  models_dir: "models_saved"
+  reports_dir: "reports"
+  logs_dir: "logs"
+
+bhubaneswar_bounds:
+  min_lat: 20.15
+  max_lat: 20.40
+  min_lon: 85.70
+  max_lon: 85.95
+  center_lat: 20.2961
+  center_lon: 85.8245
+
+default_units:
+  gw_depth: "m_bgl" # Meters below ground level
+  rainfall: "mm"
+  temperature: "celsius"
+  humidity: "percent"
+  electrical_conductivity: "uS_cm"

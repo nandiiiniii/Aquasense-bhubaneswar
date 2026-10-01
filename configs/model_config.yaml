@@ -1,0 +1,54 @@
+track_a:
+  horizons_months: [1, 3] # Primary horizons: 1-month and 3-month ahead
+  optional_horizon: 6
+  lags_gw: [1, 2, 3, 6, 12]
+  lags_rainfall: [1, 2, 3, 6, 12]
+  rolling_windows: [3, 6, 12]
+  antecedent_precip_k: 0.85 # Decay factor for Antecedent Precipitation Index (API)
+  urban_buffers_m: [250, 500, 1000, 2000]
+  
+  conformal:
+    coverage_level: 0.90 # 90% prediction intervals (p05 to p95)
+    method: "split_conformal"
+    
+  validation:
+    type: "expanding_window"
+    min_train_years: 5
+    step_months: 12
+    leave_one_well_out: true
+
+  models:
+    baselines: ["persistence", "seasonal_naive", "sarimax"]
+    champion_candidates: ["lightgbm", "random_forest"]
+    
+  acceptance_gates:
+    min_mae_improvement_vs_persistence_pct: 15.0 # >= 15% improvement required
+    target_1m_mae: 0.50 # meters
+    target_3m_mae: 0.75 # meters
+    conformal_coverage_min: 0.85
+    conformal_coverage_max: 0.95
+
+track_b:
+  nowcast_horizons_days: [1, 3, 7, 14]
+  telemetry_frequency: "1H" # hourly
+  sub_daily_deltas_hours: [1, 3, 6, 24]
+  
+  anomaly_detection:
+    hard_limits:
+      min_depth_m_bgl: 0.0 # Cannot be above ground
+      max_depth_m_bgl: 60.0 # Deepest aquifer casing in BBSR
+      max_hourly_rate_m: 2.5 # Max plausible physical jump per hour
+      min_battery_v: 3.2
+    
+    cusum:
+      threshold: 4.0
+      drift: 0.5
+      
+    isolation_forest:
+      contamination: 0.02
+      n_estimators: 100
+
+  fault_classifier:
+    spatial_neighbor_radius_km: 4.0
+    correlation_threshold: 0.65
+    single_channel_plausibility_rule: true

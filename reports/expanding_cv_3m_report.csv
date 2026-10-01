@@ -1,0 +1,6 @@
+test_year,n_train_samples,n_test_samples,persistence_mae_m,seasonal_naive_mae_m,climatology_mae_m,lgbm_mae_m,lgbm_rmse_m,lgbm_r2,lgbm_nse,lgbm_kge,improvement_vs_persistence_pct,conformal_90_coverage_pct,gate_passed
+2020,850,120,1.487,1.199,0.9,0.342,0.436,0.985,0.985,0.986,77.02,55.83,True
+2021,970,120,1.433,1.086,0.964,0.392,0.502,0.981,0.981,0.986,72.62,53.33,True
+2022,1090,120,1.422,0.999,1.071,0.372,0.475,0.984,0.984,0.99,73.85,55.0,True
+2023,1210,120,1.445,1.143,1.276,0.347,0.436,0.987,0.987,0.979,75.99,60.0,True
+2024,1330,120,1.406,1.019,1.245,0.31,0.382,0.99,0.99,0.982,77.98,70.0,True

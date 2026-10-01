@@ -1,0 +1,10 @@
+{
+  "model_champion": "LightGBM + Split Conformal Intervals (90%)",
+  "horizon_1m_mean_mae": 0.3084,
+  "horizon_1m_mean_r2": 0.9888,
+  "horizon_1m_improvement_vs_persistence_pct": 50.102,
+  "horizon_3m_mean_mae": 0.35259999999999997,
+  "conformal_q_hat_1m": 0.6315646937744379,
+  "conformal_q_hat_3m": 0.6893518514747186,
+  "acceptance_gate_passed": true
+}

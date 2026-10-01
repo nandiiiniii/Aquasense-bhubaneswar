@@ -1,0 +1,11 @@
+station_id,name,ward_id,bda_zone,latitude,longitude,elevation_m,slope_deg,dist_water_m,aquifer_type,base_depth,trend_rate,seasonal_amp,network
+BBSR_001,Khandagiri Monitoring Well,Ward_30,BMC_Z3,20.2585,85.782,48.5,4.2,1200.0,Sandstone / Fractured Hard Rock,14.5,0.22,3.8,CGWB_ODISHA
+BBSR_002,Patia / Infocity Tech Zone,Ward_14,BMC_Z1,20.354,85.818,56.0,2.1,2400.0,Laterite overlying Khondalite,12.0,0.35,4.2,CGWB_ODISHA
+BBSR_003,Nayapalli / IRC Village,Ward_25,BMC_Z2,20.298,85.812,42.0,1.5,850.0,Alluvium / Laterite transition,10.5,0.25,3.4,CGWB_ODISHA
+BBSR_004,Saheed Nagar Municipal Station,Ward_28,BMC_Z2,20.2885,85.845,35.0,0.8,600.0,Alluvial Sediments,8.0,0.18,3.0,CGWB_ODISHA
+BBSR_005,Old Town / Lingaraj Heritage Area,Ward_58,BMC_Z4,20.241,85.833,29.0,1.1,320.0,River basin Alluvium / Daya floodplain,5.5,0.1,2.5,CGWB_ODISHA
+BBSR_006,Chandrasekharpur Housing Complex,Ward_08,BMC_Z1,20.325,85.828,51.0,1.8,1800.0,Laterite overlying Khondalite,11.5,0.28,3.9,CGWB_ODISHA
+BBSR_007,Pokhariput / Jagamara Station,Ward_62,BMC_Z3,20.245,85.798,44.0,2.4,950.0,Sandstone / Hard Rock,9.2,0.2,3.2,CGWB_ODISHA
+BBSR_008,Rasulgarh Industrial Corridor,Ward_18,BMC_Z2,20.302,85.865,33.0,0.5,1100.0,Alluvial Clay & Sand,8.8,0.24,3.1,CGWB_ODISHA
+BBSR_009,Sundarpada Daya Riverbank,Ward_60,BMC_Z4,20.218,85.821,26.0,0.7,180.0,River basin Alluvium,4.8,0.08,2.2,CGWB_ODISHA
+BBSR_010,Pahala BDA Corridor,Ward_BDA_01,BDA_EXT,20.341,85.889,31.0,0.9,1400.0,Deltaic Sediments,7.2,0.19,2.8,NWDP_ODISHA

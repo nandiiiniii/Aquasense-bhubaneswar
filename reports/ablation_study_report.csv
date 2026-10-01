@@ -1,0 +1,5 @@
+feature_set,n_features,mae_m,rmse_m,r2,improvement_vs_set_a_pct
+Set A (GW Lags Only),12,0.305,0.395,0.99,0.0
+Set B (+ Meteorological),22,0.313,0.404,0.99,-2.82
+Set C (+ Terrain/Static),25,0.317,0.407,0.99,-4.21
+Set D (+ Urbanization/Full),33,0.31,0.402,0.99,-1.76
