@@ -58,6 +58,12 @@ GLOSSARY_ENTRIES: List[Dict[str, str]] = [
         "category": "Municipal & Standards",
         "description": "Telemetry data source tag identifying automated real-time groundwater sensor streams."
     },
+    {
+        "abbr": "ID",
+        "full_form": "Identifier",
+        "category": "Municipal & Standards",
+        "description": "Unique code identifying a monitoring well (station_id), municipal ward (ward_id), or telemetry alert (alert_id)."
+    },
 
     # --- Hydrology & Water Quality ---
     {
@@ -106,7 +112,7 @@ GLOSSARY_ENTRIES: List[Dict[str, str]] = [
         "abbr": "pH",
         "full_form": "Potential of Hydrogen",
         "category": "Hydrology & Water Quality",
-        "description": "Logarithmic scale (0–14) measuring acidity or alkalinity of groundwater samples."
+        "description": "Logarithmic scale (0-14) measuring acidity or alkalinity of groundwater samples."
     },
     {
         "abbr": "mg/L",
@@ -132,7 +138,7 @@ GLOSSARY_ENTRIES: List[Dict[str, str]] = [
         "abbr": "DQ",
         "full_form": "Data Quality",
         "category": "Telemetry & QC",
-        "description": "Station-level scorecard evaluating record completeness, outlier frequency, and reporting latency (Tiers A–C)."
+        "description": "Station-level scorecard evaluating record completeness, outlier frequency, and reporting latency (Tiers A-C)."
     },
     {
         "abbr": "CUSUM",
@@ -282,12 +288,6 @@ GLOSSARY_ENTRIES: List[Dict[str, str]] = [
         "category": "AI/ML & Statistics",
         "description": "Spatial generalization check holding out an entire monitoring station during validation."
     },
-    {
-        "abbr": "ID",
-        "full_form": "Identifier",
-        "category": "Municipal & Standards",
-        "description": "Unique code identifying a monitoring well (station_id), municipal ward (ward_id), or telemetry alert (alert_id)."
-    },
 ]
 
 _ENTRY_BY_ABBR: Dict[str, Dict[str, str]] = {item["abbr"]: item for item in GLOSSARY_ENTRIES}
@@ -324,48 +324,45 @@ def get_entries_for_page(page_key: str) -> List[Dict[str, str]]:
     return entries if entries else GLOSSARY_ENTRIES
 
 
-def _render_glossary_grid(entries: List[Dict[str, str]], cols_per_row: int = 3) -> None:
-    """Renders glossary entries in a responsive dark-themed card grid."""
+def _render_glossary_grid(entries: List[Dict[str, str]]) -> None:
+    """Renders glossary entries in an equal-height responsive CSS grid."""
     if not entries:
         st.info("No glossary entries match your filter criteria.")
         return
 
-    for idx in range(0, len(entries), cols_per_row):
-        row_items = entries[idx : idx + cols_per_row]
-        cols = st.columns(cols_per_row)
-        for col, item in zip(cols, row_items):
-            abbr = escape(item["abbr"])
-            full_form = escape(item["full_form"])
-            category = escape(item["category"])
-            description = escape(item["description"])
-            with col:
-                st.markdown(
-                    f"""
-                    <div class="glossary-card">
-                        <div class="glossary-card-top">
-                            <span class="glossary-abbr">{abbr}</span>
-                            <span class="glossary-cat">{category}</span>
-                        </div>
-                        <div class="glossary-full">{full_form}</div>
-                        <div class="glossary-desc">{description}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+    cards_html = []
+    for item in entries:
+        abbr = escape(item["abbr"])
+        full_form = escape(item["full_form"])
+        category = escape(item["category"])
+        description = escape(item["description"])
+        cards_html.append(
+            f'<div class="glossary-card">'
+            f'<div class="glossary-card-top">'
+            f'<span class="glossary-abbr">{abbr}</span>'
+            f'<span class="glossary-cat">{category}</span>'
+            f'</div>'
+            f'<div class="glossary-full">{full_form}</div>'
+            f'<div class="glossary-desc">{description}</div>'
+            f'</div>'
+        )
+
+    st.markdown(f'<div class="glossary-grid">{"".join(cards_html)}</div>', unsafe_allow_html=True)
 
 
 def render_page_glossary(page_key: str, page_title: str) -> None:
-    """Renders a dark-themed page-specific + searchable full Glossary panel."""
+    """Renders a dark-themed page-specific and searchable full Glossary panel."""
     page_entries = get_entries_for_page(page_key)
 
-    st.markdown("---")
+    st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
     st.markdown(
         f"""
         <div class="glossary-header-bar">
             <div>
-                <div class="glossary-title">📖 Glossary &amp; Abbreviations — {escape(page_title)}</div>
+                <div class="section-eyebrow">REFERENCE TERMINOLOGY</div>
+                <div class="glossary-title">Glossary &amp; Abbreviations — {escape(page_title)}</div>
                 <div class="glossary-subtitle">
-                    Quick reference for domain, hydrology, telemetry, and AI/ML abbreviations used on this page and across AquaSense.
+                    Standard definitions for hydrology, telemetry, remote sensing, and statistical metrics used in this view.
                 </div>
             </div>
             <div class="glossary-count-pill">{len(page_entries)} Page Terms · {len(GLOSSARY_ENTRIES)} Total</div>
@@ -375,12 +372,12 @@ def render_page_glossary(page_key: str, page_title: str) -> None:
     )
 
     tab_page, tab_all = st.tabs([
-        f"📌 This Page's Abbreviations ({len(page_entries)})",
-        f"📚 Full System Glossary & Search ({len(GLOSSARY_ENTRIES)})",
+        f"Page Abbreviations ({len(page_entries)})",
+        f"Full System Glossary ({len(GLOSSARY_ENTRIES)})",
     ])
 
     with tab_page:
-        _render_glossary_grid(page_entries, cols_per_row=3)
+        _render_glossary_grid(page_entries)
 
     with tab_all:
         col_search, col_cat = st.columns([2, 1])
@@ -388,12 +385,12 @@ def render_page_glossary(page_key: str, page_title: str) -> None:
         with col_search:
             query = st.text_input(
                 "Search abbreviations or definitions",
-                placeholder="Type e.g. DWLR, m bgl, SHAP, BIS, NDBI, CUSUM...",
+                placeholder="Filter by code or keyword (e.g., DWLR, m bgl, SHAP, BIS, NDBI, CUSUM)",
                 key=f"glossary_search_{page_key}",
             ).strip().lower()
         with col_cat:
             selected_cat = st.selectbox(
-                "Filter by category",
+                "Category",
                 categories,
                 key=f"glossary_cat_{page_key}",
             )
@@ -408,4 +405,4 @@ def render_page_glossary(page_key: str, page_title: str) -> None:
                 or query in e["description"].lower()
             )
         ]
-        _render_glossary_grid(filtered, cols_per_row=3)
+        _render_glossary_grid(filtered)

@@ -1,6 +1,6 @@
 """
 AquaSense Bhubaneswar — Interactive GIS & Decision-Support Dashboard
-Dark-mode hydro-telemetry UI/UX built with Streamlit and Altair.
+Enterprise dark-mode hydro-telemetry UI/UX built with Streamlit and Altair.
 """
 
 import os
@@ -21,11 +21,11 @@ from src.quality.dq_checker import DataQualityChecker
 from dashboard.glossary import GLOSSARY_ENTRIES, render_page_glossary
 
 # -------------------------------------------------------------
-# PAGE CONFIGURATION & DARK HYDRO-TECH STYLING
+# PAGE CONFIGURATION & DARK ENTERPRISE STYLING
 # -------------------------------------------------------------
 st.set_page_config(
     page_title="AquaSense Bhubaneswar | Groundwater Decision Support",
-    page_icon="💧",
+    page_icon=":material/water_drop:",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -34,43 +34,58 @@ DARK_THEME_CSS = """
 <style>
     /* Global Dark Canvas & Typography */
     .stApp {
-        background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.08), transparent 36%),
-                    radial-gradient(circle at 88% 4%, rgba(45, 212, 191, 0.07), transparent 32%),
+        background: radial-gradient(circle at 10% 6%, rgba(56, 189, 248, 0.07), transparent 34%),
+                    radial-gradient(circle at 90% 4%, rgba(45, 212, 191, 0.05), transparent 30%),
                     #070D19;
         color: #E2E8F0;
     }
 
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0B1222 0%, #0F172A 100%);
-        border-right: 1px solid rgba(56, 189, 248, 0.16);
+        background: linear-gradient(180deg, #09101E 0%, #0D1628 100%);
+        border-right: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     /* Hero Header */
     .hero-banner {
-        background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(17, 28, 51, 0.92) 100%);
-        border: 1px solid rgba(56, 189, 248, 0.24);
-        border-left: 4px solid #38BDF8;
-        border-radius: 14px;
-        padding: 1.25rem 1.5rem;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+        background: linear-gradient(135deg, rgba(13, 22, 40, 0.96) 0%, rgba(17, 29, 53, 0.94) 100%);
+        border: 1px solid rgba(56, 189, 248, 0.22);
+        border-left: 3px solid #38BDF8;
+        border-radius: 12px;
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 1rem;
     }
+    .hero-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+    .hero-emblem {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.30);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
     .main-header {
-        font-size: 2.05rem;
-        font-weight: 800;
+        font-size: 1.85rem;
+        font-weight: 700;
         letter-spacing: -0.02em;
-        background: linear-gradient(90deg, #38BDF8 0%, #2DD4BF 60%, #E2E8F0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 0.2rem;
+        color: #F8FAFC;
+        line-height: 1.15;
+        margin-bottom: 0.18rem;
     }
     .sub-header {
-        font-size: 0.96rem;
+        font-size: 0.9rem;
         color: #94A3B8;
         margin: 0;
     }
@@ -81,52 +96,90 @@ DARK_THEME_CSS = """
         align-items: center;
     }
     .status-pill {
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.30);
+        background: rgba(56, 189, 248, 0.10);
+        border: 1px solid rgba(56, 189, 248, 0.28);
         color: #7DD3FC;
-        padding: 0.3rem 0.72rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
+        padding: 0.28rem 0.72rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
         font-weight: 600;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
     .status-pill.teal {
-        background: rgba(45, 212, 191, 0.12);
-        border-color: rgba(45, 212, 191, 0.32);
+        background: rgba(45, 212, 191, 0.10);
+        border-color: rgba(45, 212, 191, 0.28);
         color: #5EEAD4;
     }
 
-    /* Sidebar Brand Card */
+    /* Sidebar Brand & Metadata */
     .sidebar-brand {
-        background: rgba(15, 23, 42, 0.85);
-        border: 1px solid rgba(56, 189, 248, 0.22);
-        border-radius: 12px;
-        padding: 0.95rem 1rem;
-        margin-bottom: 1rem;
+        background: rgba(15, 23, 42, 0.90);
+        border: 1px solid rgba(56, 189, 248, 0.20);
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        margin-bottom: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
     }
     .sidebar-brand-title {
-        font-size: 1.08rem;
+        font-size: 1.02rem;
         font-weight: 700;
         color: #F1F5F9;
-        margin-bottom: 0.15rem;
+        line-height: 1.2;
     }
     .sidebar-brand-sub {
-        font-size: 0.78rem;
+        font-size: 0.75rem;
         color: #94A3B8;
+        margin-top: 0.1rem;
+    }
+    .sidebar-meta-card {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 10px;
+        padding: 0.85rem 0.95rem;
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        color: #94A3B8;
+        line-height: 1.5;
+    }
+    .sidebar-meta-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #38BDF8;
+        margin-bottom: 0.35rem;
+    }
+
+    /* Section Headers & Dividers */
+    .section-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #38BDF8;
+        margin-bottom: 0.2rem;
+    }
+    .section-divider {
+        height: 1px;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(148, 163, 184, 0.10), transparent);
+        margin: 1.75rem 0 1.25rem 0;
     }
 
     /* Metric Cards */
     div[data-testid="stMetric"] {
-        background: linear-gradient(160deg, #0F172A 0%, #131F38 100%);
-        border: 1px solid rgba(56, 189, 248, 0.18);
-        border-top: 2px solid rgba(56, 189, 248, 0.55);
-        border-radius: 12px;
+        background: linear-gradient(160deg, #0D1628 0%, #121E36 100%);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-top: 2px solid #38BDF8;
+        border-radius: 10px;
         padding: 0.95rem 1.1rem;
-        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35);
     }
     div[data-testid="stMetricLabel"] {
         color: #94A3B8 !important;
-        font-size: 0.84rem !important;
+        font-size: 0.82rem !important;
         font-weight: 600 !important;
     }
     div[data-testid="stMetricValue"] {
@@ -134,60 +187,61 @@ DARK_THEME_CSS = """
         font-weight: 700 !important;
     }
 
-    /* Dark Surface Panels & Expanders */
+    /* Dark Surface Panels & Legends */
     .dark-panel {
-        background: #0F172A;
-        border: 1px solid rgba(56, 189, 248, 0.16);
-        border-radius: 12px;
-        padding: 1rem 1.2rem;
+        background: #0D1628;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 10px;
+        padding: 1.1rem 1.25rem;
         margin-bottom: 1rem;
     }
     .legend-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.9rem;
-        background: #0F172A;
-        border: 1px solid rgba(148, 163, 184, 0.18);
-        border-radius: 10px;
-        padding: 0.65rem 1rem;
+        gap: 1.1rem;
+        background: #0D1628;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 8px;
+        padding: 0.6rem 1rem;
         margin-top: 0.6rem;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: #CBD5E1;
     }
     .legend-dot {
         display: inline-block;
-        width: 10px;
-        height: 10px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
         margin-right: 6px;
     }
 
-    /* Tabs, Alerts & Buttons */
+    /* Tabs, Alerts, Expanders & Buttons */
     .stTabs [data-baseweb="tab-list"] {
         gap: 0.5rem;
-        background: rgba(15, 23, 42, 0.7);
+        background: rgba(13, 22, 40, 0.85);
         padding: 0.35rem;
-        border-radius: 10px;
+        border-radius: 9px;
         border: 1px solid rgba(148, 163, 184, 0.15);
     }
     .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
+        border-radius: 7px;
         color: #94A3B8;
         font-weight: 600;
-        padding: 0.45rem 0.95rem;
+        font-size: 0.86rem;
+        padding: 0.5rem 1.05rem;
     }
     .stTabs [aria-selected="true"] {
-        background: rgba(56, 189, 248, 0.16) !important;
+        background: rgba(56, 189, 248, 0.14) !important;
         color: #38BDF8 !important;
     }
     .stAlert {
-        border-radius: 10px;
-        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 9px;
+        border: 1px solid rgba(56, 189, 248, 0.22);
     }
     div[data-testid="stExpander"] {
-        background: #0F172A;
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        border-radius: 10px;
+        background: #0D1628;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 9px;
     }
     .stDownloadButton > button {
         background: linear-gradient(90deg, #0284C7 0%, #0D9488 100%);
@@ -195,20 +249,20 @@ DARK_THEME_CSS = """
         border: none;
         border-radius: 8px;
         font-weight: 600;
-        padding: 0.55rem 1.2rem;
+        padding: 0.55rem 1.25rem;
     }
     .stDownloadButton > button:hover {
-        filter: brightness(1.1);
+        filter: brightness(1.08);
     }
 
-    /* Glossary & Abbreviations Component */
+    /* Glossary & Abbreviations Grid */
     .glossary-header-bar {
-        background: linear-gradient(135deg, #0F172A 0%, #131F38 100%);
-        border: 1px solid rgba(45, 212, 191, 0.25);
-        border-left: 4px solid #2DD4BF;
-        border-radius: 12px;
-        padding: 0.95rem 1.2rem;
-        margin-bottom: 0.85rem;
+        background: linear-gradient(135deg, #0D1628 0%, #111D35 100%);
+        border: 1px solid rgba(45, 212, 191, 0.22);
+        border-left: 3px solid #2DD4BF;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 0.9rem;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -216,7 +270,7 @@ DARK_THEME_CSS = """
         gap: 0.75rem;
     }
     .glossary-title {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
         font-weight: 700;
         color: #F1F5F9;
         margin-bottom: 0.15rem;
@@ -226,62 +280,80 @@ DARK_THEME_CSS = """
         color: #94A3B8;
     }
     .glossary-count-pill {
-        background: rgba(45, 212, 191, 0.14);
-        border: 1px solid rgba(45, 212, 191, 0.35);
+        background: rgba(45, 212, 191, 0.12);
+        border: 1px solid rgba(45, 212, 191, 0.30);
         color: #5EEAD4;
-        border-radius: 999px;
-        padding: 0.28rem 0.78rem;
-        font-size: 0.78rem;
+        border-radius: 6px;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.76rem;
         font-weight: 600;
+        letter-spacing: 0.03em;
         white-space: nowrap;
     }
+    .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 0.5rem;
+    }
+    @media (max-width: 1100px) {
+        .glossary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 700px) {
+        .glossary-grid {
+            grid-template-columns: 1fr;
+        }
+    }
     .glossary-card {
-        background: linear-gradient(165deg, #0D1526 0%, #111C33 100%);
-        border: 1px solid rgba(56, 189, 248, 0.16);
-        border-radius: 10px;
-        padding: 0.85rem 0.95rem;
-        margin-bottom: 0.75rem;
-        min-height: 132px;
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        background: linear-gradient(165deg, #0C1526 0%, #111D34 100%);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 9px;
+        padding: 0.95rem 1rem;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.2s ease;
     }
     .glossary-card:hover {
-        border-color: rgba(56, 189, 248, 0.45);
+        border-color: rgba(56, 189, 248, 0.42);
     }
     .glossary-card-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 0.5rem;
-        margin-bottom: 0.45rem;
+        margin-bottom: 0.55rem;
     }
     .glossary-abbr {
-        background: rgba(56, 189, 248, 0.15);
-        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.30);
         color: #38BDF8;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
-        padding: 0.18rem 0.55rem;
-        border-radius: 6px;
+        padding: 0.16rem 0.55rem;
+        border-radius: 5px;
     }
     .glossary-cat {
         color: #64748B;
-        font-size: 0.71rem;
-        font-weight: 600;
+        font-size: 0.68rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
+        text-align: right;
     }
     .glossary-full {
         color: #F1F5F9;
-        font-size: 0.9rem;
+        font-size: 0.89rem;
         font-weight: 600;
-        margin-bottom: 0.28rem;
-        line-height: 1.3;
+        margin-bottom: 0.32rem;
+        line-height: 1.32;
     }
     .glossary-desc {
         color: #94A3B8;
         font-size: 0.8rem;
-        line-height: 1.42;
+        line-height: 1.45;
     }
 </style>
 """
@@ -294,8 +366,8 @@ st.markdown(DARK_THEME_CSS, unsafe_allow_html=True)
 def style_dark_chart(chart: alt.Chart) -> alt.Chart:
     """Applies cohesive dark-mode styling to Altair charts."""
     return (
-        chart.configure(background="#0F172A")
-        .configure_view(stroke="#1E293B", fill="#0F172A")
+        chart.configure(background="#0D1628")
+        .configure_view(stroke="#1E293B", fill="#0D1628")
         .configure_axis(
             gridColor="#1E293B",
             domainColor="#334155",
@@ -308,7 +380,7 @@ def style_dark_chart(chart: alt.Chart) -> alt.Chart:
         .configure_legend(
             labelColor="#CBD5E1",
             titleColor="#E2E8F0",
-            fillColor="#0B1222",
+            fillColor="#09101E",
             strokeColor="#1E293B",
             padding=8,
             cornerRadius=6,
@@ -341,16 +413,25 @@ m1, m3, stations_df, gold_df, gw_obs_df, telemetry_df, scorecard_df, risk_scorer
 # -------------------------------------------------------------
 # HEADER & OVERVIEW
 # -------------------------------------------------------------
+HYDRO_SVG_ICON = """
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+</svg>
+"""
+
 st.markdown(
     f"""
     <div class="hero-banner">
-        <div>
-            <div class="main-header">💧 AquaSense Bhubaneswar</div>
-            <p class="sub-header">AI-Powered Real-Time Groundwater Forecasting &amp; Decision-Support Platform | BMC &amp; BDA</p>
+        <div class="hero-title-row">
+            <div class="hero-emblem">{HYDRO_SVG_ICON}</div>
+            <div>
+                <div class="main-header">AquaSense Bhubaneswar</div>
+                <p class="sub-header">Real-Time Groundwater Forecasting &amp; Decision-Support Platform — BMC &amp; BDA</p>
+            </div>
         </div>
         <div class="status-pill-row">
-            <span class="status-pill">AquaSense v2.0.0</span>
-            <span class="status-pill teal">{len(stations_df)} Monitoring Wells Active</span>
+            <span class="status-pill">System v2.0.0</span>
+            <span class="status-pill teal">{len(stations_df)} Active Wells</span>
             <span class="status-pill">{len(GLOSSARY_ENTRIES)} Glossary Terms</span>
         </div>
     </div>
@@ -381,7 +462,7 @@ with c2:
     crit_count = len(risk_df[risk_df["risk_tier"] == "CRITICAL"]) if len(risk_df) > 0 else 0
     st.metric(label="Critical Risk Wells", value=f"{crit_count} / {len(stations_df)}", delta="Urgent Intervention", delta_color="inverse")
 with c3:
-    st.metric(label="1-Month Forecast MAE", value="0.308 m", delta="50.1% vs Persistence", delta_color="normal")
+    st.metric(label="1-Month Forecast MAE", value="0.308 m", delta="+50.1% vs Persistence", delta_color="normal")
 with c4:
     st.metric(label="Conformal 90% Band Width", value="±0.63 m", delta="Calibrated Coverage", delta_color="normal")
 
@@ -389,37 +470,46 @@ with c4:
 # SIDEBAR NAVIGATION
 # -------------------------------------------------------------
 NAV_PAGES = {
-    "🗺️ Spatial GIS & Station Map": ("gis_map", "Spatial GIS & Station Map"),
-    "📈 Track A: Monthly Forecasts & SHAP": ("track_a", "Track A: Monthly Forecasts & SHAP"),
-    "⚡ Track B: Real-Time Telemetry & Alerts": ("track_b", "Track B: Real-Time Telemetry & Alerts"),
-    "🎯 Ward Decision Risk Matrix": ("risk_matrix", "Ward Decision Risk Matrix"),
-    "🧪 'What-If' Scenario Simulation": ("scenario", "'What-If' Scenario Simulation"),
-    "📝 Executive Decision Briefing": ("briefing", "Executive Decision Briefing"),
+    "01 · Spatial GIS & Station Map": ("gis_map", "Spatial GIS & Station Map"),
+    "02 · Track A: Monthly Forecasts": ("track_a", "Track A: Monthly Forecasts & SHAP"),
+    "03 · Track B: Live Telemetry": ("track_b", "Track B: Real-Time Telemetry & Alerts"),
+    "04 · Ward Decision Risk Matrix": ("risk_matrix", "Ward Decision Risk Matrix"),
+    "05 · Scenario Simulation": ("scenario", "'What-If' Scenario Simulation"),
+    "06 · Executive Briefing": ("briefing", "Executive Decision Briefing"),
 }
 
 st.sidebar.markdown(
-    """
+    f"""
     <div class="sidebar-brand">
-        <div class="sidebar-brand-title">🌊 AquaSense Control</div>
-        <div class="sidebar-brand-sub">Dark Hydro-Telemetry Workspace</div>
+        <div class="hero-emblem">{HYDRO_SVG_ICON}</div>
+        <div>
+            <div class="sidebar-brand-title">AquaSense Control</div>
+            <div class="sidebar-brand-sub">Hydro-Telemetry Console</div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
-st.sidebar.title("Navigation")
-menu = st.sidebar.radio("Select Module:", list(NAV_PAGES.keys()))
+menu = st.sidebar.radio("Navigation Modules", list(NAV_PAGES.keys()))
 page_key, page_title = NAV_PAGES[menu]
 
-st.sidebar.divider()
-st.sidebar.caption("System Version: **AquaSense v2.0.0**")
-st.sidebar.caption("Bhubaneswar Municipal Corporation (BMC)")
-st.sidebar.caption("Bhubaneswar Development Authority (BDA)")
-st.sidebar.info("📖 Every module includes a **Page Glossary & Abbreviations** panel at the bottom of the view.")
+st.sidebar.markdown(
+    f"""
+    <div class="sidebar-meta-card">
+        <div class="sidebar-meta-title">System Metadata</div>
+        <div><strong>Version:</strong> AquaSense v2.0.0</div>
+        <div><strong>Agencies:</strong> BMC &amp; BDA</div>
+        <div><strong>Glossary:</strong> {len(GLOSSARY_ENTRIES)} terms available at the bottom of every module.</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # -------------------------------------------------------------
 # MODULE 1: SPATIAL GIS & STATION MAP
 # -------------------------------------------------------------
 if page_key == "gis_map":
+    st.markdown('<div class="section-eyebrow">Module 01 · Spatial Monitoring</div>', unsafe_allow_html=True)
     st.subheader("Bhubaneswar Groundwater Monitoring Well Network")
 
     col_map, col_list = st.columns([2, 1])
@@ -458,7 +548,7 @@ if page_key == "gis_map":
             """,
             unsafe_allow_html=True,
         )
-        st.caption("Active monitoring wells across BMC North, Central, South-West, South-East and BDA Extension corridors.")
+        st.caption("Active monitoring wells across BMC North, Central, South-West, South-East, and BDA Extension corridors.")
 
     with col_list:
         st.markdown("#### Station Status & Scorecards")
@@ -480,14 +570,15 @@ if page_key == "gis_map":
 # MODULE 2: TRACK A MONTHLY FORECASTS & SHAP
 # -------------------------------------------------------------
 elif page_key == "track_a":
-    st.subheader("Track A: Strategic Groundwater Forecasting (1 & 3 Months)")
+    st.markdown('<div class="section-eyebrow">Module 02 · Strategic Forecasting</div>', unsafe_allow_html=True)
+    st.subheader("Track A: Monthly Groundwater Forecasts & SHAP Attributions")
 
     selected_stn = st.selectbox(
         "Select Monitoring Station:",
         stations_df["station_id"].tolist(),
         format_func=lambda x: f"{x} - {stations_df[stations_df['station_id']==x]['name'].values[0]}",
     )
-    horizon_choice = st.radio("Select Horizon:", [1, 3], format_func=lambda x: f"{x}-Month Horizon Ahead", horizontal=True)
+    horizon_choice = st.radio("Forecast Horizon:", [1, 3], format_func=lambda x: f"{x}-Month Horizon Ahead", horizontal=True)
 
     stn_history = gold_df[gold_df["station_id"] == selected_stn].sort_values("origin_date").reset_index(drop=True)
 
@@ -510,7 +601,6 @@ elif page_key == "track_a":
         st.markdown("#### Historical Depth Trajectory & Calibrated Forecast Fan")
         plot_df = stn_history[["origin_date", "gw_lag_1"]].rename(columns={"gw_lag_1": "Depth (m bgl)"}).tail(36).copy()
         plot_df["origin_date"] = pd.to_datetime(plot_df["origin_date"])
-        plot_df["Series"] = "Observed Depth"
 
         last_dt = plot_df["origin_date"].iloc[-1]
         fut_dt = last_dt + pd.DateOffset(months=horizon_choice)
@@ -575,6 +665,7 @@ elif page_key == "track_a":
 # MODULE 3: TRACK B REAL-TIME TELEMETRY & ALERTS
 # -------------------------------------------------------------
 elif page_key == "track_b":
+    st.markdown('<div class="section-eyebrow">Module 03 · Operational Telemetry</div>', unsafe_allow_html=True)
     st.subheader("Track B: High-Frequency DWLR Stream & Anomaly Engine")
 
     live_wells = telemetry_df["station_id"].unique().tolist() if len(telemetry_df) > 0 else []
@@ -627,7 +718,7 @@ elif page_key == "track_b":
         {
             "Alert ID": "ALT_2026_0910_01",
             "Station": "BBSR_002 (Patia)",
-            "Severity": "🔴 CRITICAL",
+            "Severity": "CRITICAL",
             "Classification": "SENSOR_FAULT_SPIKE",
             "Diagnostic Rationale": "Unphysical 4.8m jump in 1 hour; 0mm rainfall; neighbor stations normal.",
             "Action": "Sensor recalibration / cable replacement.",
@@ -636,7 +727,7 @@ elif page_key == "track_b":
         {
             "Alert ID": "ALT_2026_0922_02",
             "Station": "BBSR_004 (Saheed Nagar)",
-            "Severity": "🟡 HIGH",
+            "Severity": "HIGH",
             "Classification": "SENSOR_FAULT_STUCK_PROBE",
             "Diagnostic Rationale": "Identical sensor reading (9.420m) for 30 consecutive hours.",
             "Action": "Clean transducer diaphragm and inspect logger communication.",
@@ -645,7 +736,7 @@ elif page_key == "track_b":
         {
             "Alert ID": "ALT_2026_0928_03",
             "Station": "BBSR_001 (Khandagiri)",
-            "Severity": "🔴 CRITICAL",
+            "Severity": "CRITICAL",
             "Classification": "WATER_QUALITY_ALERT_SALINITY",
             "Diagnostic Rationale": "EC reading (2450 uS/cm) exceeds BIS IS 10500 permissible limit (2250 uS/cm).",
             "Action": "Issue water quality advisory to BMC PHEO; inspect runoff.",
@@ -658,15 +749,16 @@ elif page_key == "track_b":
 # MODULE 4: WARD DECISION RISK MATRIX
 # -------------------------------------------------------------
 elif page_key == "risk_matrix":
+    st.markdown('<div class="section-eyebrow">Module 04 · Risk Governance</div>', unsafe_allow_html=True)
     st.subheader("Bhubaneswar Municipal Corporation — Ward Vulnerability Index")
 
-    st.markdown("### Administrative Zone Risk Summary")
+    st.markdown("#### Administrative Zone Risk Summary")
     st.dataframe(zone_summary, hide_index=True, width="stretch")
 
-    st.markdown("### Station-by-Station Policy Action Schedule")
+    st.markdown("#### Station-by-Station Policy Action Schedule")
     for _, row in risk_df.iterrows():
-        badge = "🔴" if row["risk_tier"] == "CRITICAL" else ("🟠" if row["risk_tier"] == "HIGH" else "🟢")
-        with st.expander(f"{badge} Station {row['station_id']} — {row['station_name']} ({row['ward_id']}) | Risk: {row['risk_score']}/100 [{row['risk_tier']}]"):
+        tier = row["risk_tier"]
+        with st.expander(f"[{tier}] Station {row['station_id']} — {row['station_name']} ({row['ward_id']}) | Risk Score: {row['risk_score']}/100"):
             st.write(f"**Current Depth:** `{row['current_depth_m']}m bgl` | **3-Month Projected:** `{row['forecast_3m_depth_m']}m bgl` | **Depletion Trend:** `{row['annual_depletion_rate_m_yr']} m/yr`")
             st.info(f"**Mandated Planning Action:** {row['recommended_action']}")
 
@@ -674,8 +766,9 @@ elif page_key == "risk_matrix":
 # MODULE 5: WHAT-IF SCENARIO SIMULATION
 # -------------------------------------------------------------
 elif page_key == "scenario":
+    st.markdown('<div class="section-eyebrow">Module 05 · Sensitivity Analysis</div>', unsafe_allow_html=True)
     st.subheader("Sensitivity Simulation & Policy Impact Analysis")
-    st.info("ℹ️ Sensitivity analysis models projected changes in water table depth under climate deficit and urban growth scenarios.")
+    st.info("Sensitivity analysis models projected changes in water table depth under climate deficit and urban growth scenarios.")
 
     col_s1, col_s2 = st.columns(2)
     with col_s1:
@@ -721,6 +814,7 @@ elif page_key == "scenario":
 # MODULE 6: EXECUTIVE DECISION BRIEFING
 # -------------------------------------------------------------
 elif page_key == "briefing":
+    st.markdown('<div class="section-eyebrow">Module 06 · Advisory Reporting</div>', unsafe_allow_html=True)
     st.subheader("Templated Plain-Language Groundwater Status Briefing")
 
     alerts_sample = [
@@ -750,7 +844,7 @@ elif page_key == "briefing":
         st.markdown("</div>", unsafe_allow_html=True)
 
     st.download_button(
-        label="📥 Download Advisory Report (Markdown)",
+        label="Download Advisory Report (Markdown)",
         data=briefing_text,
         file_name=f"aquasense_bhubaneswar_briefing_{datetime.now().strftime('%Y%m%d')}.md",
         mime="text/markdown",
